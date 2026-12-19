@@ -5,6 +5,7 @@ import { Features } from "@/components/features";
 import { Weeks } from "@/components/weeks";
 import { Reliability } from "@/components/reliability";
 import { Evaluation } from "@/components/evaluation";
+import { Closing } from "@/components/closing";
 import { Footer } from "@/components/footer";
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
         <Weeks />
         <Reliability />
         <Evaluation />
+        <Closing />
       </main>
       <Footer />
     </>
