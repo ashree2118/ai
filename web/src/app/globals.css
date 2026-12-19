@@ -128,3 +128,36 @@
     @apply font-sans;
   }
 }
+@layer utilities {
+  .hero-glow {
+    background:
+      radial-gradient(60% 55% at 78% 70%, oklch(0.93 0.09 95 / 0.9), transparent 70%),
+      radial-gradient(50% 50% at 20% 35%, oklch(0.96 0.05 80 / 0.9), transparent 70%),
+      radial-gradient(40% 40% at 55% 100%, oklch(0.9 0.1 85 / 0.7), transparent 70%),
+      linear-gradient(180deg, oklch(0.99 0.015 90), oklch(0.97 0.03 90));
+  }
+  .card-orange {
+    background:
+      radial-gradient(70% 70% at 25% 30%, oklch(0.9 0.09 60), transparent 70%),
+      radial-gradient(60% 60% at 80% 80%, oklch(0.93 0.07 40), transparent 70%),
+      oklch(0.96 0.03 70);
+  }
+  .card-lavender {
+    background:
+      radial-gradient(70% 70% at 75% 25%, oklch(0.9 0.07 290), transparent 70%),
+      radial-gradient(60% 60% at 20% 85%, oklch(0.93 0.05 260), transparent 70%),
+      oklch(0.96 0.025 285);
+  }
+}
+
+@keyframes step-glow {
+  0%, 12% { background-color: oklch(0.94 0.05 70); }
+  16%, 100% { background-color: transparent; }
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .step-anim { animation: step-glow 7s infinite; animation-delay: calc(var(--i) * 1s); }
+  .caret { animation: caret 1s steps(1) infinite; }
+}
