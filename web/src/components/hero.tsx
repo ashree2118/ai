@@ -6,14 +6,14 @@ export function Hero() {
   return (
     <section id="top" className="hero-glow relative overflow-hidden px-6 pb-28 pt-36 text-center">
       <Badge variant="secondary" className="mb-8 rounded-md bg-white/70 px-3 py-1 font-normal shadow-sm backdrop-blur">
-        <span className="mr-2 rounded bg-foreground px-1.5 py-0.5 text-[10px] text-background">New</span>
+        <span className="mr-2 rounded bg-foreground px-1.5 py-0.5 text-[11px] text-background">New</span>
         {pill}
       </Badge>
       <h1 className="mx-auto max-w-3xl text-balance text-4xl font-light tracking-tight sm:text-6xl">
         {headline[0]} <br className="hidden sm:block" />
         {headline[1]}
       </h1>
-      <p className="mx-auto mt-6 max-w-xl text-pretty text-sm leading-6 text-foreground/65 sm:text-base">
+      <p className="mx-auto mt-6 max-w-xl text-pretty text-sm leading-6 text-foreground/75 sm:text-base">
         {sub}
       </p>
 
@@ -24,7 +24,6 @@ export function Hero() {
       >
         <p aria-hidden className="min-h-16 text-sm text-foreground/85">
           {issuePrompt}
-          <span className="caret ml-0.5 inline-block h-4 w-px translate-y-0.5 bg-foreground" />
         </p>
         <div aria-hidden className="flex justify-end">
           <span className="grid size-7 place-items-center rounded-lg bg-foreground text-background">→</span>

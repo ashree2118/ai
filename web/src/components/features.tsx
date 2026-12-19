@@ -4,7 +4,7 @@ import { site, type Step } from "@/content/site";
 function MiniWindow({ title, steps, animate }: { title: string; steps: Step[]; animate?: boolean }) {
   return (
     <div className="mx-auto w-full max-w-xs rounded-xl bg-white/90 p-3 shadow-xl shadow-black/5">
-      <p className="mb-2 px-2 text-[11px] text-foreground/45">{title}</p>
+      <p className="mb-2 px-2 text-xs text-foreground/70">{title}</p>
       <ol className="space-y-1">
         {steps.map((s, i) => (
           <li
@@ -12,7 +12,7 @@ function MiniWindow({ title, steps, animate }: { title: string; steps: Step[]; a
             style={{ "--i": i } as React.CSSProperties}
             className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs ${animate ? "step-anim" : ""}`}
           >
-            <span className="grid size-4 shrink-0 place-items-center rounded-full bg-foreground/10 text-[9px]">
+            <span className="grid size-4 shrink-0 place-items-center rounded-full bg-foreground/10 text-[11px]">
               {i + 1}
             </span>
             {s.title}
@@ -31,7 +31,7 @@ export function Features() {
           One agent, two ways
           <br className="hidden sm:block" /> to trust it.
         </h2>
-        <p className="mt-3 text-sm text-foreground/55">
+        <p className="mt-3 text-sm text-foreground/70">
           The pipeline that fixes issues, and the harness that proves it works.
         </p>
       </div>
@@ -41,7 +41,7 @@ export function Features() {
           <MiniWindow title="agent run" steps={site.pipeline} animate />
           <div className="mt-8">
             <h3 className="text-lg font-medium">The agent pipeline</h3>
-            <p className="mt-2 max-w-sm text-sm leading-6 text-foreground/65">
+            <p className="mt-2 max-w-sm text-sm leading-6 text-foreground/75">
               From a labelled issue to a draft pull request: retrieval, a ReAct loop, verification
               and sandboxed tests, with guardrails at every step.
             </p>
@@ -55,7 +55,7 @@ export function Features() {
           <MiniWindow title="eval harness" steps={site.evalSteps} />
           <div className="mt-8">
             <h3 className="text-lg font-medium">The eval harness</h3>
-            <p className="mt-2 max-w-sm text-sm leading-6 text-foreground/65">
+            <p className="mt-2 max-w-sm text-sm leading-6 text-foreground/75">
               Prompt changes are measured, not guessed. Every run is scored against a held-out set
               and compared with the last one.
             </p>

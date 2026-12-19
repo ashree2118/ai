@@ -161,3 +161,7 @@
   .step-anim { animation: step-glow 7s infinite; animation-delay: calc(var(--i) * 1s); }
   .caret { animation: caret 1s steps(1) infinite; }
 }
+
+@layer base {
+  p { text-wrap: pretty; }
+}
