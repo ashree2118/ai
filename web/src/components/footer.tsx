@@ -34,7 +34,7 @@ export function Footer() {
           </p>
           <p className="mt-4 max-w-xs text-sm leading-6 text-foreground/70">
             An autonomous GitHub issue fixer, built from scratch on the Anthropic API as an
-            eight-week engineering project.
+            engineering project.
           </p>
         </div>
         {columns.map((col) => (

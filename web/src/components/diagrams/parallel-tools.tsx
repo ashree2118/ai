@@ -46,7 +46,7 @@ export function ParallelTools() {
   const maxMs = Math.max(...tools.map((t) => t.ms));
 
   return (
-    <div ref={stepRef} className="rounded-3xl border border-foreground/10 bg-white p-4 sm:p-6">
+    <div ref={stepRef} className="rounded-3xl card-mint tone-mint p-4 sm:p-6">
       <Segmented
         options={Object.entries(sets).map(([id, v]) => ({ id, label: v.label }))}
         value={key}
@@ -63,7 +63,7 @@ export function ParallelTools() {
           const running = s.i === gi + 1;
           const finished = s.i > gi + 1;
           return (
-            <li key={gi} className={`rounded-2xl border p-3 transition-colors duration-500 ${running ? "border-foreground bg-amber-50" : finished ? "border-foreground/20 bg-foreground/[0.04]" : "border-foreground/10"}`}>
+            <li key={gi} className={`rounded-2xl border p-3 transition-colors duration-500 ${running ? "border-(--accent) bg-white shadow-lg shadow-black/5" : finished ? "border-(--accent)/30 bg-white/60" : "border-foreground/10 bg-white/40"}`}>
               <p className="text-xs text-foreground/70">
                 Group {gi + 1} {g.length > 1 ? `· ${g.length} in parallel` : "· waits for the previous group"}
               </p>
@@ -74,9 +74,9 @@ export function ParallelTools() {
                       <span><code>{t.name}</code> <span className="text-foreground/70">{t.note}</span></span>
                       <span className="tabular-nums text-foreground/70">{t.ms} ms</span>
                     </div>
-                    <div className="mt-1 h-2 overflow-hidden rounded-full bg-foreground/8">
+                    <div className="mt-1 h-2 overflow-hidden rounded-full bg-white">
                       <div
-                        className="h-full rounded-full bg-foreground"
+                        className="h-full rounded-full bg-(--accent)"
                         style={{
                           width: running || finished ? `${(t.ms / maxMs) * 100}%` : "0%",
                           transition: `width ${t.ms * 1.2}ms linear`,
@@ -95,8 +95,8 @@ export function ParallelTools() {
       </ol>
 
       <dl className="mt-5 grid grid-cols-2 gap-3 text-sm sm:max-w-md">
-        <div className="rounded-xl bg-foreground/[0.035] p-3"><dt className="text-xs text-foreground/70">One at a time</dt><dd className="text-lg font-medium tabular-nums">{seq} ms</dd></div>
-        <div className="rounded-xl bg-foreground/[0.035] p-3"><dt className="text-xs text-foreground/70">With grouping</dt><dd className="text-lg font-medium tabular-nums">{par} ms</dd></div>
+        <div className="rounded-xl bg-white/70 p-3"><dt className="text-xs text-foreground/70">One at a time</dt><dd className="text-lg font-medium tabular-nums">{seq} ms</dd></div>
+        <div className="rounded-xl bg-white/70 p-3"><dt className="text-xs text-foreground/70">With grouping</dt><dd className="text-lg font-medium tabular-nums text-(--accent)">{par} ms</dd></div>
       </dl>
       <p className="mt-3 text-xs leading-5 text-foreground/70">
         Grouping follows <code>groupToolUsesByDependency</code>: a call waits only if its input contains another call&apos;s

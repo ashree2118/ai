@@ -18,17 +18,17 @@ export function ConfidenceGate() {
   const belowThreshold = score < threshold;
 
   return (
-    <div className="grid gap-6 rounded-3xl border border-foreground/10 bg-white p-4 sm:p-6 lg:grid-cols-2">
+    <div className="grid gap-6 rounded-3xl card-rose tone-rose p-4 sm:p-6 lg:grid-cols-2">
       <div>
         <fieldset>
           <legend className="text-sm font-medium">What happened in the run</legend>
           <div className="mt-3 space-y-2">
             {toggles.map((t) => (
-              <label key={t.key} className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-foreground/10 px-3 py-2.5 text-sm has-[:checked]:bg-foreground/[0.04]">
+              <label key={t.key} className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-foreground/10 bg-white/60 px-3 py-2.5 text-sm has-[:checked]:bg-white">
                 <span className="flex items-center gap-3">
-                  <input type="checkbox" className="size-4 accent-black" checked={f[t.key]} onChange={(e) => setF({ ...f, [t.key]: e.target.checked })} />
+                  <input type="checkbox" className="size-4 accent-(--accent)" checked={f[t.key]} onChange={(e) => setF({ ...f, [t.key]: e.target.checked })} />
                   {t.label}
-                  {t.hard && <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[11px]">required</span>}
+                  {t.hard && <span className="rounded bg-(--accent)/12 px-1.5 text-(--accent) py-0.5 text-[11px]">required</span>}
                 </span>
                 <span className="text-xs tabular-nums text-foreground/70">{t.weight}</span>
               </label>
@@ -39,12 +39,12 @@ export function ConfidenceGate() {
         <div className="mt-5 space-y-4 text-sm">
           <label className="block">
             <span className="flex justify-between"><span>LLM judge score</span><span className="tabular-nums text-foreground/70">{f.judgeScore === null ? "off" : f.judgeScore.toFixed(2)}</span></span>
-            <input type="range" min={-0.05} max={1} step={0.05} value={f.judgeScore ?? -0.05} className="mt-2 w-full accent-black"
+            <input type="range" min={-0.05} max={1} step={0.05} value={f.judgeScore ?? -0.05} className="mt-2 w-full accent-(--accent)"
               onChange={(e) => { const v = Number(e.target.value); setF({ ...f, judgeScore: v < 0 ? null : v }); }} />
           </label>
           <label className="block">
             <span className="flex justify-between"><span>Confidence threshold</span><span className="tabular-nums text-foreground/70">{threshold.toFixed(2)}</span></span>
-            <input type="range" min={0.5} max={1} step={0.05} value={threshold} className="mt-2 w-full accent-black"
+            <input type="range" min={0.5} max={1} step={0.05} value={threshold} className="mt-2 w-full accent-(--accent)"
               onChange={(e) => setThreshold(Number(e.target.value))} />
           </label>
         </div>
@@ -53,7 +53,7 @@ export function ConfidenceGate() {
       <div className="flex flex-col justify-between gap-5">
         <div>
           <p className="text-sm font-medium">Confidence score</p>
-          <div className="relative mt-3 h-4 rounded-full bg-foreground/8" role="meter" aria-valuemin={0} aria-valuemax={1} aria-valuenow={Number(score.toFixed(2))} aria-label="Confidence score">
+          <div className="relative mt-3 h-4 rounded-full bg-white" role="meter" aria-valuemin={0} aria-valuemax={1} aria-valuenow={Number(score.toFixed(2))} aria-label="Confidence score">
             <div className={`h-full rounded-full transition-all duration-500 ${high ? "bg-emerald-500" : "bg-rose-400"}`} style={{ width: `${score * 100}%` }} />
             <div className="absolute -top-1 h-6 w-0.5 bg-foreground transition-all" style={{ left: `${threshold * 100}%` }} aria-hidden />
           </div>
@@ -66,7 +66,7 @@ export function ConfidenceGate() {
           <p className="mt-2 text-sm leading-6 text-foreground/80">
             {high
               ? "Score is at or above the threshold and every required check passed. A human still reviews and merges: it is always a draft."
-              : [blockers.length ? `Required check failed: ${blockers.join(", ")}.` : "", belowThreshold ? "Score is below the threshold." : ""].filter(Boolean).join(" ") +
+              : [blockers.length ? `Required but not met: ${blockers.join(", ")}.` : "", belowThreshold ? "Score is below the threshold." : ""].filter(Boolean).join(" ") +
                 " The agent posts what it found instead of a PR."}
           </p>
         </div>

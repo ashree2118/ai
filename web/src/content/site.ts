@@ -1,5 +1,5 @@
 export type Step = { id: string; title: string; blurb: string };
-export type Week = { n: number; title: string; summary: string };
+export type Layer = { title: string; summary: string };
 
 const repoUrl = "https://github.com/ashree2118/ai";
 
@@ -22,16 +22,16 @@ export const site = {
     { id: "pr", title: "Open a draft PR", blurb: "High confidence opens a draft PR; low confidence comments." },
     { id: "eval", title: "Evaluate", blurb: "A benchmark scores agent changes in CI." },
   ] satisfies Step[],
-  weeks: [
-    { n: 1, title: "LLM fundamentals", summary: "Tokens, the messages array, streaming and system prompts, with no SDK magic." },
-    { n: 2, title: "Tool use", summary: "The full tool_use loop, JSON Schema, parallel calls and a GitHub toolkit." },
-    { n: 3, title: "RAG", summary: "Embeddings, code-aware chunking, pgvector search and retrieval metrics." },
-    { n: 4, title: "The agent loop", summary: "ReAct, context injection, iteration and cost limits, a real-issue run." },
-    { n: 5, title: "Memory", summary: "Scratchpad, episodic memory, context windows and an MCP tool server." },
-    { n: 6, title: "Reliability", summary: "Verification, human checkpoints, retry with reflection, Docker sandbox." },
-    { n: 7, title: "Evaluation", summary: "A 20-issue golden dataset, metrics, regression tracking, failure analysis." },
-    { n: 8, title: "Production", summary: "Langfuse tracing, cost per run, a GitHub Action and an architecture doc." },
-  ] satisfies Week[],
+  layers: [
+    { title: "LLM fundamentals", summary: "Tokens, the messages array, streaming and system prompts, with no SDK magic." },
+    { title: "Tool use", summary: "The full tool_use loop, JSON Schema, parallel calls and a GitHub toolkit." },
+    { title: "RAG", summary: "Embeddings, code-aware chunking, pgvector search and retrieval metrics." },
+    { title: "The agent loop", summary: "ReAct, context injection, iteration and cost limits, a real-issue run." },
+    { title: "Memory", summary: "Scratchpad, episodic memory, context windows and an MCP tool server." },
+    { title: "Reliability", summary: "Verification, human checkpoints, retry with reflection, Docker sandbox." },
+    { title: "Evaluation", summary: "A 20-issue golden dataset, metrics, regression tracking, failure analysis." },
+    { title: "Production", summary: "Langfuse tracing, cost per run, a GitHub Action and an architecture doc." },
+  ] satisfies Layer[],
   guardrails: [
     { id: "hitl", title: "Human approval", blurb: "Optional checkpoints: a person approves the plan and the PR before it opens." },
     { id: "retry", title: "Retry with reflection", blurb: "Failures feed back to the model; identical failing calls are blocked." },
@@ -74,10 +74,10 @@ export function validateSite(s: typeof site): string[] {
           problems.push(`${name}[${i}].${key} missing`);
     });
   }
-  if (!s.weeks?.length) problems.push("weeks is empty");
-  s.weeks?.forEach((w, i) => {
+  if (!s.layers?.length) problems.push("layers is empty");
+  s.layers?.forEach((w, i) => {
     for (const key of ["title", "summary"] as const)
-      if (typeof w?.[key] !== "string" || !w[key].trim()) problems.push(`weeks[${i}].${key} missing`);
+      if (typeof w?.[key] !== "string" || !w[key].trim()) problems.push(`layers[${i}].${key} missing`);
   });
   for (const name of ["stack", "resultsCommands"] as const)
     if (!s[name]?.length) problems.push(`${name} is empty`);

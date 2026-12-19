@@ -10,9 +10,10 @@ function strings(value: unknown, path = "site"): [string, string][] {
   return [];
 }
 
-test("has eight numbered weeks", () => {
-  assert.equal(site.weeks.length, 8);
-  assert.deepEqual(site.weeks.map((w) => w.n), [1, 2, 3, 4, 5, 6, 7, 8]);
+test("has eight uniquely titled layers and no numbering", () => {
+  assert.equal(site.layers.length, 8);
+  assert.equal(new Set(site.layers.map((l) => l.title)).size, 8);
+  for (const l of site.layers) assert.ok(!("n" in l), "layers must not carry week numbers");
 });
 
 test("pipeline has at least six steps", () => {

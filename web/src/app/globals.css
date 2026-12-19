@@ -181,3 +181,30 @@
   .packet, .edge-flow, .fade-in { animation: none; }
   .packet { top: 50%; left: 50%; }
 }
+
+/* Per-section colour themes: --accent is a saturated tone readable with white text. */
+.tone-orange { --accent: oklch(0.52 0.15 50); }
+.tone-lavender { --accent: oklch(0.48 0.17 285); }
+.tone-mint { --accent: oklch(0.45 0.11 155); }
+.tone-rose { --accent: oklch(0.5 0.17 15); }
+.tone-sun { --accent: oklch(0.5 0.11 80); }
+@layer utilities {
+  .card-mint {
+    background:
+      radial-gradient(70% 70% at 20% 25%, oklch(0.91 0.09 155), transparent 70%),
+      radial-gradient(60% 60% at 85% 85%, oklch(0.94 0.07 140), transparent 70%),
+      oklch(0.965 0.025 150);
+  }
+  .card-rose {
+    background:
+      radial-gradient(70% 70% at 80% 25%, oklch(0.91 0.08 15), transparent 70%),
+      radial-gradient(60% 60% at 15% 85%, oklch(0.93 0.06 350), transparent 70%),
+      oklch(0.965 0.025 10);
+  }
+  .card-sun {
+    background:
+      radial-gradient(70% 70% at 75% 25%, oklch(0.93 0.09 95), transparent 70%),
+      radial-gradient(60% 60% at 15% 85%, oklch(0.94 0.07 75), transparent 70%),
+      oklch(0.975 0.03 90);
+  }
+}

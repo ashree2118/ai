@@ -46,7 +46,7 @@ export function LoopMachine() {
   const terminal = step.state === "done" || step.state === "partial";
 
   return (
-    <div ref={stepRef} className="rounded-3xl border border-foreground/10 bg-white p-4 sm:p-6">
+    <div ref={stepRef} className="rounded-3xl card-lavender tone-lavender p-4 sm:p-6">
       <Segmented options={scenarios} value={scenario} onChange={setScenario} label="Scenario" />
       <div className="mt-4">
         <Controls playing={s.playing} onToggle={s.toggle} onNext={s.next} onReset={s.reset} label={`Step ${s.i + 1} of ${trace.length}`} />
@@ -61,7 +61,7 @@ export function LoopMachine() {
         {Object.entries(edges).map(([key, e]) => {
           const active = key === activeEdge;
           return (
-            <g key={key} className={active ? "text-foreground" : "text-foreground/25"}>
+            <g key={key} className={active ? "text-(--accent)" : "text-foreground/30"}>
               <path d={e.d} fill="none" stroke="currentColor" strokeWidth={active ? 2.5 : 1.5} markerEnd="url(#arr)"
                 className={active ? "edge-flow" : ""} />
               {e.label && (
@@ -78,8 +78,8 @@ export function LoopMachine() {
           return (
             <g key={m.id} style={{ transition: "all .4s" }}>
               <rect x={x} y={y} width={W} height={H} rx={12}
-                fill={active ? (m.id === "partial" || m.id === "done" ? tone : "#171717") : seen ? "#fff7d6" : "#ffffff"}
-                stroke={active ? "#171717" : "#d4d4d4"} strokeWidth={active ? 2 : 1} />
+                fill={active ? (m.id === "partial" || m.id === "done" ? tone : "var(--accent)") : seen ? "color-mix(in oklch, var(--accent) 14%, white)" : "#ffffff"}
+                stroke={active ? "var(--accent)" : "#c9c9d6"} strokeWidth={active ? 2 : 1} />
               <text x={x + W / 2} y={y + H / 2 + 4} textAnchor="middle" fontSize="12.5" fontWeight={active ? 600 : 400}
                 fill={active && m.id !== "partial" && m.id !== "done" ? "#ffffff" : "#171717"}>{m.label}</text>
             </g>
@@ -89,13 +89,13 @@ export function LoopMachine() {
 
       <ol className="mt-5 flex flex-wrap gap-1.5 md:hidden" aria-label="States visited so far">
         {trace.slice(0, s.i + 1).map((t, n) => (
-          <li key={n} className={`rounded-full px-2.5 py-1 text-xs ${n === s.i ? "bg-foreground text-background" : "bg-foreground/8"}`}>
+          <li key={n} className={`rounded-full px-2.5 py-1 text-xs ${n === s.i ? "bg-(--accent) text-white" : "bg-white/80"}`}>
             {loopStates.find((m) => m.id === t.state)!.label}
           </li>
         ))}
       </ol>
 
-      <div key={`${scenario}-${s.i}`} className="fade-in mt-5 grid gap-3 rounded-2xl bg-foreground/[0.035] p-4 sm:grid-cols-[1fr_auto] sm:items-start">
+      <div key={`${scenario}-${s.i}`} className="fade-in mt-5 grid gap-3 rounded-2xl bg-white/70 p-4 backdrop-blur sm:grid-cols-[1fr_auto] sm:items-start">
         <div>
           <h3 className="text-base font-medium">{meta.label}</h3>
           <p className="mt-1 text-sm leading-6 text-foreground/75">{meta.detail}</p>
