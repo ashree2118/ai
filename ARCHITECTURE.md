@@ -130,6 +130,14 @@ Triggered by the `agent-fix` label (`.github/workflows/agent-fix.yml`):
 - `eval-cli benchmark` exits 1 on failures or metric regressions.
 - Per-failure records saved to `eval-results/failures/{runId}/` with taxonomy classification (`eval/failure-analysis.ts`).
 
+### Eval in CI
+
+- `.github/workflows/ci.yml` runs `npm test` on every push to `main` and every PR.
+- `.github/workflows/eval.yml` runs `eval-cli benchmark --split test --skip-retrieval` on PRs that touch agent behaviour (agent loop, tools, context, memory, github, mcp, reflection, verification, eval) and on pushes to `main`.
+- Baseline: the latest `main` run's `eval-results/` is stored in the Actions cache; each PR is compared to it (regressions exit 1). Only `main` refreshes the baseline.
+- Each run uploads `eval-results/`, `eval-report.json` and `eval-report.txt` as artifacts and comments the report on the PR. The job skips itself when `ANTHROPIC_API_KEY` is unavailable (e.g. fork PRs).
+- Requires the `ANTHROPIC_API_KEY` repository secret.
+
 ### Results in this repo
 
 No committed `eval-results/` or `traces/` directories — benchmark output is generated at runtime. The test suite validates eval plumbing with injected fixtures (`npm test`, 133 tests). Live benchmark scores depend on API keys, `DATABASE_URL`, and agent artifacts in `eval-artifacts/`.

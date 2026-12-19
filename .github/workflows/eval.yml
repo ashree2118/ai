@@ -1,0 +1,118 @@
+name: Eval
+
+# Re-run the benchmark whenever something that changes agent behaviour changes
+# (prompts, tool schemas, agent loop, context, memory, eval code itself).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+  pull_request:
+    paths:
+      - "src/react-agent.ts"
+      - "src/tool-registry.ts"
+      - "src/tools.ts"
+      - "src/guardrails.ts"
+      - "src/context/**"
+      - "src/memory/**"
+      - "src/github/**"
+      - "src/mcp/**"
+      - "src/reflection/**"
+      - "src/verification/**"
+      - "src/eval/**"
+  workflow_dispatch:
+    inputs:
+      split:
+        description: "Dataset split (train | test | all)"
+        default: "test"
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: write
+
+concurrency:
+  group: eval-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Check secrets
+        id: gate
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "ANTHROPIC_API_KEY not available (fork PR?) - skipping benchmark"
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install and build
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          npm ci
+          npm run build
+
+      # Score history: restore the latest main run so regressions are measured
+      # against it; this PR's results never overwrite main's baseline.
+      - name: Restore baseline eval results
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: eval-results
+          key: eval-baseline-${{ github.run_id }}
+          restore-keys: eval-baseline-
+
+      - name: Run benchmark
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          node dist/eval-cli.js benchmark \
+            --split "${{ github.event.inputs.split || 'test' }}" \
+            --skip-retrieval \
+            --json-out eval-report.json | tee eval-report.txt
+
+      - name: Upload eval results
+        if: always() && steps.gate.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: |
+            eval-results/
+            eval-report.json
+            eval-report.txt
+
+      - name: Comment score on PR
+        if: always() && steps.gate.outputs.run == 'true' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "### Eval benchmark"
+            echo '```'
+            head -c 60000 eval-report.txt 2>/dev/null || echo "no report produced"
+            echo '```'
+          } > comment.md
+          gh pr comment "${{ github.event.pull_request.number }}" --body-file comment.md || true
+
+      # Only main refreshes the baseline used for regression comparison.
+      - name: Save baseline eval results
+        if: always() && steps.gate.outputs.run == 'true' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@v4
+        with:
+          path: eval-results
+          key: eval-baseline-${{ github.run_id }}
