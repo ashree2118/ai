@@ -9,7 +9,7 @@ export const site = {
   hero: {
     pill: "Built from scratch, no agent framework",
     headline: ["The coding agent built", "for what ships."] as [string, string],
-    sub: "An autonomous agent that reads a GitHub issue, finds the relevant code, plans a fix, proves it in a sandbox, and opens a draft pull request. Every layer is hand-built on the Anthropic API.",
+    sub: "An autonomous agent that reads a GitHub issue, finds the relevant code, plans a fix, verifies it, and opens a draft pull request. Every layer is hand-built around the Anthropic API, with no agent framework.",
     issuePrompt: "Fix: login crashes when the email field is empty",
     chips: ["Retrieve files", "Plan the fix", "Run the tests", "Open a draft PR"],
   },
@@ -17,10 +17,10 @@ export const site = {
     { id: "issue", title: "Read the issue", blurb: "Triggered by the agent-fix label on a GitHub issue." },
     { id: "retrieve", title: "Retrieve code", blurb: "RAG over the repo: AST-aware chunks in pgvector." },
     { id: "act", title: "Plan and act", blurb: "A ReAct loop of reasoning, tool calls and observations." },
-    { id: "verify", title: "Verify", blurb: "Grounding checks: do the files, diff and functions exist?" },
-    { id: "test", title: "Sandbox tests", blurb: "The repo's test suite runs inside Docker with no network." },
+    { id: "verify", title: "Verify", blurb: "Checks the diff, blocked files, typecheck and build before any PR." },
+    { id: "test", title: "Run the tests", blurb: "The repo's test suite runs, optionally inside a Docker sandbox." },
     { id: "pr", title: "Open a draft PR", blurb: "High confidence opens a draft PR; low confidence comments." },
-    { id: "eval", title: "Evaluate", blurb: "A benchmark scores every change to the agent." },
+    { id: "eval", title: "Evaluate", blurb: "A benchmark scores agent changes in CI." },
   ] satisfies Step[],
   weeks: [
     { n: 1, title: "LLM fundamentals", summary: "Tokens, the messages array, streaming and system prompts, with no SDK magic." },
@@ -33,14 +33,14 @@ export const site = {
     { n: 8, title: "Production", summary: "Langfuse tracing, cost per run, a GitHub Action and an architecture doc." },
   ] satisfies Week[],
   guardrails: [
-    { id: "hitl", title: "Human approval", blurb: "Destructive actions pause for a person to approve." },
+    { id: "hitl", title: "Human approval", blurb: "Optional checkpoints: a person approves the plan and the PR before it opens." },
     { id: "retry", title: "Retry with reflection", blurb: "Failures feed back to the model; identical failing calls are blocked." },
-    { id: "sandbox", title: "Docker sandbox", blurb: "Tests run with the network off and a read-only root." },
-    { id: "budget", title: "Token and cost budgets", blurb: "Hard caps stop a confused agent from looping." },
+    { id: "sandbox", title: "Docker sandbox", blurb: "When enabled, tests run with the network off and a read-only root." },
+    { id: "budget", title: "Iteration and cost caps", blurb: "An iteration cap is on by default; token and cost caps are configurable." },
     { id: "ground", title: "Hallucination checks", blurb: "Claimed files and diffs are verified before any PR." },
   ] satisfies Step[],
   evalSteps: [
-    { id: "dataset", title: "Golden dataset", blurb: "20 real fixed issues: 15 to tune on, 5 held out." },
+    { id: "dataset", title: "Golden dataset", blurb: "20 issues from the project's own fix history: 15 to tune on, 5 held out." },
     { id: "metrics", title: "Metrics", blurb: "File accuracy, test pass rate and an LLM-judged PR score." },
     { id: "regression", title: "Regression tracking", blurb: "Every change is compared against the previous run." },
     { id: "failures", title: "Failure analysis", blurb: "Each failure is categorised so the biggest cause gets fixed first." },
@@ -56,8 +56,30 @@ export const site = {
     "OpenAI embeddings",
   ],
   resultsCommands: [
+    "npm run build",
     "npm run eval-cli -- dataset",
     "npm run eval-cli -- benchmark --split test --skip-retrieval",
     "npm run eval-cli -- failures",
   ],
 };
+
+export function validateSite(s: typeof site): string[] {
+  const problems: string[] = [];
+  const stepLists = { pipeline: s.pipeline, guardrails: s.guardrails, evalSteps: s.evalSteps };
+  for (const [name, list] of Object.entries(stepLists)) {
+    if (!Array.isArray(list) || list.length === 0) problems.push(`${name} is empty`);
+    (list ?? []).forEach((item, i) => {
+      for (const key of ["id", "title", "blurb"] as const)
+        if (typeof item?.[key] !== "string" || !item[key].trim())
+          problems.push(`${name}[${i}].${key} missing`);
+    });
+  }
+  if (!s.weeks?.length) problems.push("weeks is empty");
+  s.weeks?.forEach((w, i) => {
+    for (const key of ["title", "summary"] as const)
+      if (typeof w?.[key] !== "string" || !w[key].trim()) problems.push(`weeks[${i}].${key} missing`);
+  });
+  for (const name of ["stack", "resultsCommands"] as const)
+    if (!s[name]?.length) problems.push(`${name} is empty`);
+  return problems;
+}

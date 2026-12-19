@@ -31,3 +31,18 @@ test("links point at the repo", () => {
   assert.equal(site.repoUrl, "https://github.com/ashree2118/ai");
   assert.ok(site.archUrl.startsWith(site.repoUrl));
 });
+
+import { validateSite } from "./site.ts";
+
+test("validateSite accepts the shipped content", () => {
+  assert.deepEqual(validateSite(site), []);
+});
+
+test("validateSite rejects an empty array", () => {
+  assert.ok(validateSite({ ...site, guardrails: [] }).length > 0);
+});
+
+test("validateSite rejects a step missing a field", () => {
+  const broken = { ...site, evalSteps: [{ id: "x", title: "t" }] } as unknown as typeof site;
+  assert.ok(validateSite(broken).length > 0);
+});

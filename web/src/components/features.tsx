@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { site, type Step } from "@/content/site";
 
@@ -45,7 +46,7 @@ export function Features() {
               From a labelled issue to a draft pull request: retrieval, a ReAct loop, verification
               and sandboxed tests, with guardrails at every step.
             </p>
-            <a href="#build" className={buttonVariants({ variant: "outline" }) + " mt-4 rounded-md bg-white"}>
+            <a href="#build" className={cn(buttonVariants({ variant: "outline" }), "mt-4 rounded-md bg-white")}>
               See how it was built
             </a>
           </div>
@@ -59,7 +60,7 @@ export function Features() {
               Prompt changes are measured, not guessed. Every run is scored against a held-out set
               and compared with the last one.
             </p>
-            <a href={site.archUrl} className={buttonVariants() + " mt-4 rounded-md"}>
+            <a href={site.archUrl} className={cn(buttonVariants(), "mt-4 rounded-md")}>
               Read the architecture
             </a>
           </div>

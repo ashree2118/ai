@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/content/site";
 
@@ -32,7 +33,7 @@ export function Nav() {
         </ul>
         <a
           href={site.repoUrl}
-          className={buttonVariants({ size: "default" }) + " rounded-full px-4"}
+          className={cn(buttonVariants({ size: "default" }), "rounded-full px-4")}
         >
           View on GitHub
         </a>
