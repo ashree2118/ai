@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test --experimental-strip-types src/content/site.test.ts"
+    "test": "node --test --experimental-strip-types src/content/site.test.ts src/lib/sim.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

@@ -3,7 +3,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { site } from "@/content/site";
 
 const links = [
-  ["Pipeline", "#pipeline"],
+  ["How it runs", "#how"],
   ["Build", "#build"],
   ["Reliability", "#reliability"],
   ["Evaluation", "#evaluation"],
